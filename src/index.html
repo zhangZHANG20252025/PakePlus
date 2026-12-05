@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>KCE Chat</title>
+  <link rel="icon" type="image/png" href="assets/app-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- 图标精灵 -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.6c0 4.2-3.8 7.6-8.5 7.6-1 0-2-.15-2.9-.43L4 20.5l1.4-3.9A7.2 7.2 0 0 1 3.5 11.6C3.5 7.4 7.3 4 12 4s8.5 3.4 8.5 7.6z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.2" cy="7.6" r="3.9"/><path d="M2.8 20.4v-1.9A5.2 5.2 0 0 1 8 13.3h2.4a5.2 5.2 0 0 1 5.2 5.2v1.9"/><path d="M16.4 4.1a3.9 3.9 0 0 1 0 7.5"/><path d="M21.2 20.4v-1.9a5.2 5.2 0 0 0-3.7-4.95"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.4 9.6a5.6 5.6 0 0 1 11.2 0c0 5 2 6.4 2 6.4H4.4s2-1.4 2-6.4z"/><path d="M9.6 18.4a2.4 2.4 0 0 0 4.8 0"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9v.09a1.7 1.7 0 0 0 1.56 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.2"/><path d="M21 21l-4.6-4.6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.4A8.6 8.6 0 0 1 9.6 4a8.6 8.6 0 1 0 10.4 10.4z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.2M12 19v2.2M5 5l1.6 1.6M17.4 17.4l1.6 1.6M2.8 12H5M19 12h2.2M5 19l1.6-1.6M17.4 6.6 19 5"/></symbol>
+    <symbol id="i-emoji" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.8" cy="10" r="1" fill="currentColor" stroke="none"/><circle cx="15.2" cy="10" r="1" fill="currentColor" stroke="none"/><path d="M8.2 14.4c1 1.5 2.4 2.3 3.8 2.3s2.8-.8 3.8-2.3"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="3.8" width="18.4" height="16.4" rx="2.6"/><circle cx="8.4" cy="9.4" r="1.7"/><path d="M3.4 18.2 9.4 12.6l4.3 3.9 2.7-2.4 4.2 4.1"/></symbol>
+    <symbol id="i-at" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M16 12v1.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-3.5 7.1"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 16.5v2A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4 17.5v1.8A1.7 1.7 0 0 0 5.7 21h12.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5.5H6.4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2H15"/><path d="M13 12h8M18 8.6l3.4 3.4L18 15.4"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10-10-4-4L4 16z"/><path d="m13 7 4 4"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15"/><path d="M9 7V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v2"/><path d="M6.5 7l.8 12a1.6 1.6 0 0 0 1.6 1.5h6.2a1.6 1.6 0 0 0 1.6-1.5l.8-12"/><path d="M10.5 11v6M13.5 11v6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-megaphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.6h3.4L12.8 5.4v13.2L7.4 14.4H4z"/><path d="M16.2 9.4a3.8 3.8 0 0 1 0 5.2"/><path d="M18.8 6.6a7.4 7.4 0 0 1 0 10.8"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.8"/><path d="M4.8 20.2v-1.6A5.6 5.6 0 0 1 10.4 13h3.2a5.6 5.6 0 0 1 5.6 5.6v1.6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.8 5.8v5.6c0 4.4 3 8 7.2 9.6 4.2-1.6 7.2-5.2 7.2-9.6V5.8z"/><path d="m9.2 12 2 2 3.6-4"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2a8.8 8.8 0 0 0 0 17.6h1.6a2 2 0 0 0 1.4-3.4 1.8 1.8 0 0 1 1.3-3.1h1.5A3.2 3.2 0 0 0 21 11.1 8 8 0 0 0 12 3.2z"/><circle cx="7.6" cy="11.4" r="1" fill="currentColor" stroke="none"/><circle cx="10" cy="7.6" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="7.8" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V3.8"/><path d="M5 4.6h12.4l-2.2 4 2.2 4H5"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M6 20h12M3.6 8h16.8M12 4 4.5 8l3 5.4a3.4 3.4 0 0 0 6 0zM12 4l7.5 4-3 5.4a3.4 3.4 0 0 1-6 0z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 10.8v5.4"/><circle cx="12" cy="7.7" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9.5" width="18" height="11.5" rx="2"/><path d="M12 9.5v11.5M3 13.5h18"/><path d="M12 9.5H8.4a2.5 2.5 0 1 1 3.6-2.5c0 1.2 0 2.5 0 2.5zM12 9.5h3.6a2.5 2.5 0 1 0-3.6-2.5c0 1.2 0 2.5 0 2.5z"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.6 9.2c-.7-.9-1.7-1.3-2.8-1.3-1.6 0-2.8.8-2.8 2s1 1.7 2.8 2.1c1.8.4 2.9 1 2.9 2.2s-1.3 2.1-3 2.1c-1.3 0-2.4-.5-3.1-1.5M12 6.4v11.4"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24" fill="currentColor"><path d="M3 7.5 7 11l5-6 5 6 4-3.5-1.6 11H4.6z"/><rect x="4.6" y="18.5" width="14.8" height="2.5" rx="1"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 2.6 14.4 9.2 21 11.6 14.4 14 12 20.6 9.6 14 3 11.6 9.6 9.2z"/><path d="M19 3.2v2.6M17.7 4.5h2.6"/></symbol>
+    <symbol id="i-shop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9h17l-1.3 10.2a2 2 0 0 1-2 1.8H6.8a2 2 0 0 1-2-1.8z"/><path d="M8.5 9V6.5a3.5 3.5 0 0 1 7 0V9"/><path d="M3.2 9 2.4 5.4a1 1 0 0 1 1-1.2h17.2a1 1 0 0 1 1 1.2L20.8 9"/></symbol>
+    <symbol id="i-bot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="4"/><path d="M12 3v4"/><circle cx="9" cy="13" r="1.3"/><circle cx="15" cy="13" r="1.3"/><path d="M9.5 17h5"/></symbol>
+    <symbol id="i-moments" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 4 7.5 20M17 4l-2 16M4 9.5h16M3 15h16"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h4"/></symbol>
+    <symbol id="i-redpacket" viewBox="0 0 24 24">
+      <rect x="3.2" y="2.4" width="17.6" height="19.2" rx="3" fill="#e8403a"/>
+      <path d="M3.2 6.4c0-2.2 1.8-4 4-4h9.6c2.2 0 4 1.8 4 4v1c-3.1 1.7-6.4 2.5-8.8 2.5S6.3 9.1 3.2 7.4z" fill="#ff6b5f"/>
+      <circle cx="12" cy="13.1" r="4" fill="#ffd76a"/>
+      <circle cx="12" cy="13.1" r="2.9" fill="#f5b53d"/>
+      <path d="M10.9 11.4h2.2M12 10.3v4.3M11.2 12.4h1.8" stroke="#fff3cf" stroke-width="0.9" stroke-linecap="round" fill="none"/>
+    </symbol>
+  </svg>
+
+  <div class="app-shell" id="appShell">
+    <!-- 桌面风格标题栏 -->
+    <header class="titlebar">
+      <span class="brand"><img class="brand-mark" src="assets/app-icon.png" alt=""><span class="brand-text">KCE Chat <em>2.0</em></span></span>
+      <span class="titlebar-user" id="titlebarUser" hidden>
+        <span class="tb-status">
+          <span class="online-dot" id="titleDot"></span>
+          <span class="online-text" id="titleOnline">在线</span>
+        </span>
+        <span class="tb-badges">
+          <span class="tb-badge tb-badge-soft hide" id="titleOnlineCount" title="在线成员">0</span>
+          <span class="tb-badge tb-badge-hot hide" id="titleUnread" title="未读消息">0</span>
+        </span>
+      </span>
+      <div class="titlebar-actions">
+        <button class="icon-btn" id="themeBtn" title="切换明暗主题" aria-label="切换明暗主题"><svg class="ico"><use href="#i-moon"></use></svg></button>
+        <button class="icon-btn" id="logoutBtn" title="退出登录" aria-label="退出登录" hidden><svg class="ico"><use href="#i-logout"></use></svg></button>
+        <span class="win-controls hide" id="winControls">
+          <button class="win-btn" id="winMin" title="最小化" aria-label="最小化"><svg viewBox="0 0 12 12"><path d="M2 6h8"/></svg></button>
+          <button class="win-btn" id="winMax" title="最大化" aria-label="最大化"><svg viewBox="0 0 12 12"><rect x="2.5" y="2.5" width="7" height="7" rx="1"/></svg></button>
+          <button class="win-btn win-close" id="winClose" title="关闭" aria-label="关闭"><svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6"/></svg></button>
+        </span>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <!-- 最左竖排导航 -->
+      <nav class="rail" aria-label="主导航">
+        <button class="rail-btn active" data-view="chat" title="聊天" aria-label="聊天"><svg class="ico"><use href="#i-chat"></use></svg><span class="rail-badge hide" id="railChatBadge">0</span></button>
+        <button class="rail-btn" data-view="friends" title="好友通讯录" aria-label="好友通讯录"><svg class="ico"><use href="#i-users"></use></svg><span class="rail-badge hide" id="railFriendBadge">0</span></button>
+        <button class="rail-btn" data-view="notices" title="公告" aria-label="公告"><svg class="ico"><use href="#i-bell"></use></svg><span class="rail-badge hide" id="railNoticeBadge">0</span></button>
+        <button class="rail-btn" data-view="feed" title="动态大厅" aria-label="动态大厅"><svg class="ico"><use href="#i-moments"></use></svg></button>
+        <button class="rail-btn" id="filePassBtn" title="文件传输凭证" aria-label="文件传输凭证"><svg class="ico"><use href="#i-file"></use></svg></button>
+        <button class="rail-btn" data-view="moments" title="火花图谱" aria-label="火花图谱"><svg class="ico"><use href="#i-spark"></use></svg></button>
+        <button class="rail-btn" data-view="shop" title="商店" aria-label="商店"><svg class="ico"><use href="#i-shop"></use></svg></button>
+        <button class="rail-btn" data-view="ledger" title="流水账单" aria-label="流水账单"><svg class="ico"><use href="#i-receipt"></use></svg></button>
+        <div class="rail-spacer"></div>
+        <button class="rail-btn" data-view="bots" title="机器人" aria-label="机器人"><svg class="ico"><use href="#i-bot"></use></svg></button>
+        <button class="rail-btn" data-view="settings" title="设置" aria-label="设置"><svg class="ico"><use href="#i-gear"></use></svg></button>
+      </nav>
+
+      <!-- ============ 聊天视图 ============ -->
+      <section class="view view-chat active" id="viewChat">
+        <aside class="sidebar" id="sidebar">
+          <div class="side-top">
+            <div class="me-card">
+              <span class="avatar avatar-md hide" id="meAvatar"></span>
+              <span class="me-info">
+                <b id="meName">正在恢复会话…</b>
+                <small id="meSub">请稍候，正在加载你的资料</small>
+              </span>
+              <button class="signin-btn" id="signinBtn" title="每日签到领取 P币" aria-label="每日签到"><svg class="ico"><use href="#i-gift"></use></svg><span class="signin-dot hide" id="signinDot"></span></button>
+            </div>
+            <div class="search-row">
+              <svg class="ico"><use href="#i-search"></use></svg>
+              <input type="text" id="roomSearch" placeholder="搜索会话" maxlength="40" autocomplete="off">
+              <button class="add-btn" id="newChatBtn" title="新建会话" aria-label="新建会话"><svg class="ico"><use href="#i-plus"></use></svg></button>
+              <div class="popup-menu hide" id="newChatMenu">
+                <button data-act="group"><svg class="ico"><use href="#i-users"></use></svg>创建群聊</button>
+                <button data-act="friend"><svg class="ico"><use href="#i-plus"></use></svg>添加好友</button>
+                <button data-act="dm"><svg class="ico"><use href="#i-chat"></use></svg>发起私聊</button>
+              </div>
+            </div>
+          </div>
+          <div class="conv-list" id="convList">
+            <div class="empty-hint">会话加载中…</div>
+          </div>
+        </aside>
+
+        <main class="chat-main">
+          <div class="chat-header">
+            <button class="icon-btn narrow-only" id="sideToggle" title="会话列表" aria-label="会话列表"><svg class="ico"><use href="#i-menu"></use></svg></button>
+            <span class="avatar avatar-sm" id="roomAvatar">KC</span>
+            <div class="room-heading">
+              <b id="roomTitle">公共大厅</b>
+              <small id="roomMeta">选择会话开始聊天</small>
+            </div>
+            <div class="chat-head-actions">
+              <button class="icon-btn" id="msgSearchBtn" title="搜索聊天记录" aria-label="搜索聊天记录"><svg class="ico"><use href="#i-search"></use></svg></button>
+              <button class="icon-btn" id="asideBtn" title="会话信息" aria-label="会话信息"><svg class="ico"><use href="#i-users"></use></svg></button>
+            </div>
+          </div>
+
+          <div class="msg-search-bar hide" id="msgSearchBar">
+            <svg class="ico"><use href="#i-search"></use></svg>
+            <input type="text" id="msgSearchInput" placeholder="在本会话中搜索消息" maxlength="60" autocomplete="off">
+            <span class="msg-search-count" id="msgSearchCount"></span>
+            <button class="icon-btn" id="msgSearchClose" title="关闭" aria-label="关闭"><svg class="ico"><use href="#i-close"></use></svg></button>
+          </div>
+
+          <div class="room-notice hide" id="roomNotice">
+            <span class="room-notice-avatar" id="roomNoticeAvatar">KC</span>
+            <div class="room-notice-body">
+              <div class="room-notice-head">
+                <b id="roomNoticeAuthor">群公告</b>
+                <span class="room-notice-time" id="roomNoticeTime"></span>
+                <button class="room-notice-expand" id="roomNoticeExpand">查看全文</button>
+              </div>
+              <div class="room-notice-text" id="roomNoticeText"></div>
+            </div>
+            <button class="icon-btn room-notice-close" id="roomNoticeClose" title="收起公告" aria-label="收起公告"><svg class="ico"><use href="#i-close"></use></svg></button>
+          </div>
+
+          <div class="messages" id="messages">
+            <div class="chat-empty">正在恢复会话…</div>
+          </div>
+
+          <div class="composer" id="composer">
+            <div class="composer-tools">
+              <button class="tool-btn" id="emojiBtn" title="表情" aria-label="表情"><svg class="ico"><use href="#i-emoji"></use></svg></button>
+              <button class="tool-btn" id="imageBtn" title="发送图片" aria-label="发送图片"><svg class="ico"><use href="#i-image"></use></svg></button>
+              <button class="tool-btn" id="fileBtn" title="发送文件" aria-label="发送文件"><svg class="ico"><use href="#i-file"></use></svg></button>
+              <button class="tool-btn" id="mentionBtn" title="提醒某个人" aria-label="提醒某个人"><svg class="ico"><use href="#i-at"></use></svg></button>
+              <button class="tool-btn redpack-btn" id="redpackBtn" title="发P币红包" aria-label="发P币红包"><svg class="ico"><use href="#i-redpacket"></use></svg></button>
+              <input type="file" id="imageInput" accept="image/*" hidden>
+              <input type="file" id="fileInput" hidden>
+              <div class="emoji-panel hide" id="emojiPanel"></div>
+              <div class="mention-panel hide" id="mentionPanel"></div>
+            </div>
+            <div class="quote-preview hide" id="quotePreview">
+              <span class="quote-accent"></span>
+              <span class="quote-body"><b id="quoteName">回复</b><span id="quoteText"></span></span>
+              <button class="icon-btn" id="quoteClose" title="取消引用" aria-label="取消引用"><svg class="ico"><use href="#i-close"></use></svg></button>
+            </div>
+            <div class="attachment hide" id="attachment">
+              <img class="attachment-thumb hide" id="attachmentThumb" alt="">
+              <span class="attachment-name" id="attachmentName"></span>
+              <button class="icon-btn" id="attachmentRemove" title="移除" aria-label="移除"><svg class="ico"><use href="#i-close"></use></svg></button>
+            </div>
+            <textarea id="messageInput" rows="1" maxlength="1000" placeholder="发消息，@ 可以提醒对方…" disabled></textarea>
+            <div class="composer-muted hide" id="composerMuted">
+              <svg class="ico"><use href="#i-info"></use></svg>
+              <span id="composerMutedText"></span>
+            </div>
+            <div class="composer-foot">
+              <span class="composer-hint" id="composerHint">Enter 发送 · Shift+Enter 换行</span>
+              <button class="send-btn" id="sendBtn" disabled>发送</button>
+            </div>
+          </div>
+
+          <div class="drop-overlay hide" id="dropOverlay">
+            <div class="drop-overlay-box">
+              <svg class="ico"><use href="#i-upload"></use></svg>
+              <b>松开鼠标上传</b>
+              <span>图片或文件将添加到消息输入框</span>
+            </div>
+          </div>
+        </main>
+
+        <aside class="room-aside" id="roomAside">
+          <div class="aside-head">
+            <b>会话信息</b>
+            <button class="icon-btn" id="asideClose" title="收起" aria-label="收起"><svg class="ico"><use href="#i-close"></use></svg></button>
+          </div>
+          <div class="aside-block">
+            <div class="aside-label">会话资料
+              <button class="text-btn hide" id="editRoomBtn">编辑</button>
+            </div>
+            <div class="room-profile">
+              <span class="avatar avatar-lg" id="asideRoomAvatar">KC</span>
+              <div><b id="asideRoomName">公共大厅</b><small id="asideRoomDesc">实时同步中</small></div>
+            </div>
+          </div>
+          <div class="aside-block" id="asideNoticeBlock">
+            <div class="aside-label">群公告 <span class="count" id="asideNoticeCount">0</span>
+              <button class="text-btn hide" id="editNoticeBtn">编辑</button>
+            </div>
+            <div class="aside-body" id="asideNotice">暂无公告</div>
+          </div>
+          <div class="aside-block grow">
+            <div class="aside-label" id="memberLabel">
+              <span class="aside-label-title">成员 <span class="count" id="asideMemberCount">0</span></span>
+              <div class="member-search-bar hide" id="memberSearchBar">
+                <svg class="ico"><use href="#i-search"></use></svg>
+                <input type="text" id="memberSearchInput" placeholder="搜索成员" maxlength="40" autocomplete="off">
+                <button class="icon-btn tiny" id="memberSearchClose" title="关闭搜索" aria-label="关闭搜索">×</button>
+              </div>
+              <span class="aside-label-actions">
+                <button class="icon-btn tiny" id="memberSearchBtn" title="搜索群成员" aria-label="搜索群成员"><svg class="ico"><use href="#i-search"></use></svg></button>
+                <button class="text-btn hide" id="manageMembersBtn">管理</button>
+              </span>
+            </div>
+            <div class="member-list" id="memberList"></div>
+          </div>
+          <div class="aside-block bot-block hide" id="botBlock">
+            <div class="aside-label" id="botLabel">
+              <span class="aside-label-title">机器人 <span class="count" id="asideBotCount">0</span></span>
+              <div class="member-search-bar hide" id="botSearchBar">
+                <svg class="ico"><use href="#i-search"></use></svg>
+                <input type="text" id="botSearchInput" placeholder="搜索机器人" maxlength="40" autocomplete="off">
+                <button class="icon-btn tiny" id="botSearchClose" title="关闭搜索" aria-label="关闭搜索">×</button>
+              </div>
+              <span class="aside-label-actions">
+                <button class="icon-btn tiny" id="botSearchBtn" title="搜索机器人" aria-label="搜索机器人"><svg class="ico"><use href="#i-search"></use></svg></button>
+              </span>
+            </div>
+            <div class="member-list" id="asideBotList"></div>
+          </div>
+          <div class="aside-block aside-danger-zone hide" id="dissolveZone">
+            <button class="danger-btn" id="dissolveGroupBtn"><svg class="ico"><use href="#i-trash"></use></svg>解散群聊</button>
+          </div>
+          <div class="aside-block aside-danger-zone hide" id="leaveZone">
+            <button class="leave-btn" id="leaveGroupBtn"><svg class="ico"><use href="#i-logout"></use></svg>退出群聊</button>
+          </div>
+        </aside>
+      </section>
+
+      <!-- ============ 好友视图 ============ -->
+      <section class="view view-plain hide" id="viewFriends">
+        <div class="plain-head">
+          <div><h2>好友通讯录</h2><p>添加好友，发起私聊，实时看到在线状态</p></div>
+          <div class="head-actions">
+            <button class="soft-btn" id="refreshFriendsBtn">刷新</button>
+            <button class="primary-btn" id="addFriendBtn"><svg class="ico"><use href="#i-plus"></use></svg>添加好友</button>
+          </div>
+        </div>
+        <div class="friend-grid">
+          <div class="friend-card">
+            <h3>我的好友 <span class="count" id="friendCount">0</span></h3>
+            <div class="friend-list" id="friendList"><div class="empty-hint">还没有好友</div></div>
+          </div>
+          <div class="friend-card">
+            <h3>好友申请 <span class="count" id="requestCount">0</span></h3>
+            <div class="friend-list" id="requestList"><div class="empty-hint">暂无申请</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 公告视图 ============ -->
+      <section class="view view-plain hide" id="viewNotices">
+        <div class="plain-head">
+          <div><h2>公告中心</h2><p>全局公告与会话公告会实时推送</p></div>
+        </div>
+        <div class="notice-list" id="noticeList"><div class="empty-hint">暂无公告</div></div>
+      </section>
+
+      <section class="view view-plain hide" id="viewFeed">
+        <div class="plain-head">
+          <div><h2>动态大厅</h2><p>分享图文动态；旗舰版/至尊版可附带文件供他人下载</p></div>
+          <div class="head-actions">
+            <button class="soft-btn" id="feedRefreshBtn">刷新</button>
+            <button class="primary-btn" id="feedComposeBtn">发布动态</button>
+          </div>
+        </div>
+        <div class="feed-list" id="feedList"><div class="empty-hint">正在加载动态…</div></div>
+      </section>
+
+      <section class="view view-plain hide" id="viewBots">
+        <div class="plain-head">
+          <div><h2>机器人</h2><p>创建机器人，通过 API 读取聊天消息并自动回复</p></div>
+          <div class="head-actions">
+            <button class="soft-btn" id="botDocsBtn">API 文档</button>
+            <button class="primary-btn" id="botCreateBtn">创建机器人</button>
+          </div>
+        </div>
+        <div class="bot-list" id="botList"><div class="empty-hint">正在加载机器人…</div></div>
+      </section>
+
+      <!-- ============ 火花图谱视图 ============ -->
+      <section class="view view-moments hide" id="viewMoments">
+        <div class="moments-head">
+          <div><h2>火花图谱</h2><p>和好友聊得越多，火花越亮、圈子越大、离你越近</p></div>
+          <div class="head-actions">
+            <button class="soft-btn" id="sparkResetBtn" title="重置视角">重置视角</button>
+            <button class="soft-btn" id="sparkRefreshBtn">刷新</button>
+          </div>
+        </div>
+        <div class="spark-canvas" id="sparkCanvas">
+          <div class="spark-world" id="sparkWorld"></div>
+          <div class="spark-hint">滚轮缩放 · 拖拽移动 · 点击好友发起私聊</div>
+          <div class="spark-legend">
+            <span><i class="spark-dot hot"></i>常聊</span>
+            <span><i class="spark-dot warm"></i>偶尔</span>
+            <span><i class="spark-dot cold"></i>较少</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 商店视图 ============ -->
+      <section class="view view-plain hide" id="viewShop">
+        <div class="shop-head">
+          <div><h2>商店</h2><p>用 P币 兑换聊天气泡与头像框，装扮你的聊天</p></div>
+          <div class="shop-coins"><svg class="ico"><use href="#i-coin"></use></svg><span id="shopCoinCount">0</span> P币</div>
+        </div>
+        <div class="shop-tabs">
+          <button class="shop-tab active" data-shop-tab="bubble" type="button">聊天气泡</button>
+          <button class="shop-tab" data-shop-tab="frame" type="button">头像框</button>
+        </div>
+        <div class="shop-grid" id="shopGrid"></div>
+        <p class="shop-note">P币可通过每日签到获得。购买后点击「装备」即可在聊天中生效；已购买的物品永久拥有。</p>
+      </section>
+
+      <section class="view view-plain hide" id="viewLedger">
+        <div class="plain-head">
+          <div><h2>流水账单</h2><p>红包收发、签到奖励与商城购买的 P币 明细</p></div>
+          <button class="soft-btn" id="ledgerRefreshBtn">刷新</button>
+        </div>
+        <div class="ledger-summary" id="ledgerSummary"></div>
+        <div class="ledger-list" id="ledgerList"><div class="empty-hint">正在加载流水…</div></div>
+      </section>
+
+      <!-- ============ 设置视图 ============ -->
+      <section class="view view-plain hide" id="viewSettings">
+        <div class="settings-layout">
+          <aside class="settings-nav">
+            <div class="settings-nav-user">
+              <span class="avatar avatar-md hide" id="settingsNavAvatar"></span>
+              <span class="info"><b id="settingsNavName">正在恢复会话…</b><small id="settingsNavSince"></small></span>
+            </div>
+            <div class="settings-group"><small>账号</small>
+              <button class="settings-nav-item active" data-settings-tab="profile"><svg class="ico"><use href="#i-user"></use></svg>我的资料</button>
+              <button class="settings-nav-item" data-settings-tab="security"><svg class="ico"><use href="#i-shield"></use></svg>账号与安全</button>
+            </div>
+            <div class="settings-group"><small>偏好</small>
+              <button class="settings-nav-item" data-settings-tab="appearance"><svg class="ico"><use href="#i-palette"></use></svg>外观</button>
+              <button class="settings-nav-item" data-settings-tab="general"><svg class="ico"><use href="#i-gear"></use></svg>通用</button>
+            </div>
+            <div class="settings-group"><small>其他</small>
+              <button class="settings-nav-item" data-settings-tab="about"><svg class="ico"><use href="#i-info"></use></svg>关于与更新</button>
+            </div>
+          </aside>
+
+          <div class="settings-content" id="settingsContent">
+            <div class="settings-page-head">
+              <h2 id="settingsTitle">我的资料</h2>
+              <p id="settingsSubtitle">别人在名片和个人主页上看到的内容。</p>
+            </div>
+
+            <div class="settings-panel" id="settingsPanelProfile">
+              <div class="settings-section-card">
+                <h3>基本资料</h3>
+                <div class="profile-avatar-row">
+                  <span class="avatar avatar-xl hide" id="settingsAvatar"></span>
+                  <button class="soft-btn" id="changeAvatarBtn"><svg class="ico"><use href="#i-upload"></use></svg>更换头像</button>
+                  <input type="file" id="settingAvatarFile" accept="image/*" hidden>
+                  <button class="soft-btn" id="profileBgBtn"><svg class="ico"><use href="#i-image"></use></svg>主页背景图</button>
+                  <span class="home-cover-thumb hide" id="homeCoverThumb" title="当前主页背景"></span>
+                  <input type="file" id="settingBgFile" accept="image/*" hidden>
+                  <button class="text-btn hide" id="removeBgBtn">移除背景</button>
+                </div>
+                <label class="field"><span>昵称</span><input type="text" id="settingName" maxlength="32" placeholder="你的昵称"></label>
+                <label class="field"><span>简介</span><textarea id="settingBio" rows="3" maxlength="100" placeholder="一句话介绍自己"></textarea></label>
+                <div class="settings-actions">
+                  <button class="primary-btn" id="saveProfileBtn">保存资料</button>
+                </div>
+              </div>
+
+              <div class="settings-section-card">
+                <h3>个人主页</h3>
+                <p class="settings-hint">显示在你的个人主页顶部，别人点开你的头像就能看到。</p>
+                <label class="field"><span>主页标题</span><input type="text" id="homeTitle" maxlength="20" placeholder="例如：我的空间"></label>
+                <label class="field"><span>主页状态</span><input type="text" id="homeStatus" maxlength="30" placeholder="例如：今天在线"></label>
+                <label class="field"><span>一句话介绍</span><input type="text" id="homeTagline" maxlength="60" placeholder="例如：热爱编程和音乐"></label>
+                <label class="field"><span>所在地</span><input type="text" id="homeLocation" maxlength="30" placeholder="可选"></label>
+                <label class="field"><span>生日</span><input type="date" id="homeBirthday"></label>
+                <label class="field"><span>兴趣标签</span><input type="text" id="homeInterests" maxlength="100" placeholder="用逗号分隔，例如：编程, 音乐, 游戏"></label>
+                <div class="field"><span>主页封面</span>
+                  <div class="home-cover-picker" id="homeCoverPicker">
+                    <button type="button" class="cover-swatch cover-aurora" data-cover="aurora" aria-label="极光"></button>
+                    <button type="button" class="cover-swatch cover-sakura" data-cover="sakura" aria-label="樱花"></button>
+                    <button type="button" class="cover-swatch cover-ocean" data-cover="ocean" aria-label="深海"></button>
+                    <button type="button" class="cover-swatch cover-sunset" data-cover="sunset" aria-label="晚霞"></button>
+                    <button type="button" class="cover-swatch cover-forest" data-cover="forest" aria-label="森林"></button>
+                    <button type="button" class="cover-swatch cover-night" data-cover="night" aria-label="夜空"></button>
+                  </div>
+                </div>
+                <div class="settings-actions">
+                  <button class="primary-btn" id="saveHomeBtn">保存主页</button>
+                </div>
+              </div>
+              <div class="settings-section-card">
+                <h3>在线状态</h3>
+                <p class="settings-hint" id="presenceHint">当前：在线。修改后立即生效。</p>
+                <div class="presence-options" id="presenceOptions">
+                  <button type="button" class="presence-card active" data-presence="online"><b>在线</b><small>正常聊天和接收消息</small></button>
+                  <button type="button" class="presence-card" data-presence="busy"><b>忙碌</b><small>暂时不方便回复</small></button>
+                  <button type="button" class="presence-card" data-presence="custom"><b>自定义</b><small>展示自己的状态文案</small></button>
+                </div>
+                <label class="field"><span>自定义状态文字</span><input type="text" id="presenceText" maxlength="30" placeholder="例如：专注工作中"></label>
+                <div class="settings-actions">
+                  <button class="primary-btn" id="savePresenceBtn">保存在线状态</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-panel hide" id="settingsPanelSecurity">
+              <div class="settings-section-card">
+                <h3>账号密码</h3>
+                <label class="field"><span>当前密码 <em class="req">*</em></span><input type="password" id="currentPassword" required maxlength="64" placeholder="输入当前密码"></label>
+                <label class="field"><span>新密码 <em class="req">*</em></span><input type="password" id="newPassword" required maxlength="64" minlength="4" placeholder="至少 4 位"></label>
+                <div class="settings-actions"><button class="soft-btn" id="setPasswordBtn">保存密码</button></div>
+              </div>
+            </div>
+
+            <div class="settings-panel hide" id="settingsPanelAppearance">
+              <div class="settings-section-card">
+                <h3>明暗模式</h3>
+                <p class="settings-hint">修改后立即生效，设置保存在这台设备上。</p>
+                <div class="theme-modes" id="themeModes">
+                  <button class="theme-mode" data-theme-mode="light" type="button">
+                    <span class="theme-mode-preview theme-mode-light"><span class="theme-mode-block"></span><i></i><i></i></span>
+                    <span class="theme-mode-label"><svg class="ico"><use href="#i-sun"></use></svg>浅色</span>
+                  </button>
+                  <button class="theme-mode" data-theme-mode="dark" type="button">
+                    <span class="theme-mode-preview theme-mode-dark"><span class="theme-mode-block"></span><i></i><i></i></span>
+                    <span class="theme-mode-label"><svg class="ico"><use href="#i-moon"></use></svg>深色</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="settings-section-card">
+                <div class="bg-head">
+                  <h3>聊天背景</h3>
+                  <button class="text-btn" id="resetChatBgBtn" type="button"><svg class="ico"><use href="#i-upload"></use></svg>恢复默认</button>
+                </div>
+                <p class="settings-hint">图片只保存在这台设备上，不会上传。</p>
+                <label class="field bg-split-toggle"><span>浅色、深色分别设置</span><input type="checkbox" id="bgSplitToggle"></label>
+                <div class="bg-scope-hint hide" id="bgScopeHint">正在为<b id="bgScopeName">浅色</b>模式选择背景</div>
+                <div class="bg-grid" id="chatBgGrid"></div>
+                <p class="settings-hint bg-foot-hint">想让浅色、深色各用一张背景？打开上面的「浅色、深色分别设置」。</p>
+              </div>
+            </div>
+
+            <div class="settings-panel hide" id="settingsPanelGeneral">
+              <div class="settings-section-card">
+                <h3>消息通知</h3>
+                <div class="sound-row">
+                  <label class="field bg-split-toggle"><span>新消息提示音</span>
+                    <input type="checkbox" id="messageSoundToggle" checked>
+                  </label>
+                  <button type="button" class="soft-btn" id="previewSoundBtn">试听</button>
+                </div>
+                <p class="settings-hint">其它会话收到新消息时播放一次轻提示音，当前会话消息不响。</p>
+              </div>
+              <div class="settings-section-card">
+                <h3>文件下载</h3>
+                <p class="settings-hint">设置文件下载后保存的位置。下载完成时会在消息中提示完整路径。</p>
+                <label class="field"><span>下载目录</span>
+                  <input type="text" id="downloadDir" readonly placeholder="默认：系统下载文件夹">
+                </label>
+                <div class="settings-actions">
+                  <button class="soft-btn" id="pickDownloadDirBtn">选择目录</button>
+                  <button class="soft-btn" id="openDownloadDirBtn">打开目录</button>
+                  <button class="text-btn" id="resetDownloadDirBtn">恢复默认</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-panel hide" id="settingsPanelAbout">
+              <div class="settings-section-card">
+                <h3>KCE Chat 2.0</h3>
+                <div class="about-version-row">
+                  <span>当前版本</span>
+                  <b id="appVersion">读取中…</b>
+                </div>
+                <div class="settings-actions">
+                  <button class="primary-btn" id="checkUpdateBtn">检查更新</button>
+                </div>
+                <div class="update-result hide" id="updateResult"></div>
+              </div>
+            </div>
+
+            <div class="settings-panel hide" id="settingsPanelOther">
+              <div class="settings-section-card">
+                <h3 id="settingsOtherTitle">设置</h3>
+                <p class="settings-placeholder" id="settingsOtherText">该设置项暂未开放。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- 登录 / 注册 -->
+  <div class="modal-mask hide" id="authMask">
+    <div class="modal auth-modal">
+      <button class="modal-close icon-btn" data-close="authMask" aria-label="关闭"><svg class="ico"><use href="#i-close"></use></svg></button>
+      <div class="auth-brand"><img class="brand-mark" src="assets/app-icon.png" alt=""><b>KCE Chat 2.0</b></div>
+      <div class="tabs">
+        <button type="button" class="tab active" data-auth-tab="login">登录</button>
+        <button type="button" class="tab" data-auth-tab="register">注册</button>
+      </div>
+      <form id="authForm" autocomplete="off">
+        <label class="field"><span>用户名 <em class="req">*</em></span><input type="text" id="authUsername" required maxlength="32" placeholder="输入已注册的用户名"></label>
+        <label class="field"><span>密码 <em class="req">*</em></span><input type="password" id="authPassword" required minlength="4" maxlength="64" placeholder="输入账号密码"></label>
+        <div id="authExtraFields" class="hide">
+          <label class="field"><span>昵称（选填）</span><input type="text" id="authName" maxlength="32" placeholder="别人看到的名字，留空则同用户名"></label>
+          <label class="field"><span>头像（选填）</span>
+            <span class="avatar-upload-row">
+              <img class="avatar-upload-preview" id="authAvatarPreview" alt="头像预览" hidden>
+              <input type="file" id="authAvatarFile" accept="image/*">
+            </span>
+          </label>
+        </div>
+        <div class="form-msg" id="authMessage"></div>
+        <button class="primary-btn block" type="submit" id="authSubmit">登录</button>
+      </form>
+      <p class="auth-foot" id="authFoot">已有账号直接登录 · 新账号请切换到「注册」</p>
+    </div>
+  </div>
+
+  <!-- 动态附件下载进度条 -->
+  <div class="download-bar hide" id="downloadBar">
+    <div class="download-bar-info">
+      <b id="downloadBarName">下载中</b>
+      <span id="downloadBarStatus">准备中…</span>
+    </div>
+    <div class="download-bar-track"><i id="downloadBarFill"></i></div>
+    <button class="soft-btn" id="downloadCancelBtn" type="button">停止</button>
+  </div>
+
+  <!-- 通用弹窗 -->
+  <div class="modal-mask hide" id="modalMask">
+    <div class="modal" id="modalBox">
+      <div class="modal-head"><b id="modalTitle">提示</b><button class="icon-btn" data-close="modalMask" aria-label="关闭"><svg class="ico"><use href="#i-close"></use></svg></button></div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <!-- 个人名片弹层 -->
+  <div class="profile-card-mask hide" id="profileCardMask">
+    <div class="profile-card" id="profileCard" role="dialog" aria-modal="true" aria-label="个人信息"></div>
+  </div>
+
+  <!-- 个人主页 -->
+  <div class="profile-page hide" id="profilePage">
+    <div class="profile-page-bar">
+      <button class="text-btn" id="profilePageBack">‹ 个人主页</button>
+      <span id="profilePageActions"></span>
+    </div>
+    <div class="profile-page-scroll" id="profilePageBody"></div>
+  </div>
+
+  <!-- 消息右键菜单 -->
+  <div class="msg-menu hide" id="msgMenu">
+    <button type="button" data-msg-act="copy">复制</button>
+    <button type="button" data-msg-act="quote">引用</button>
+    <button type="button" class="danger hide" data-msg-act="recall" id="msgRecallBtn">撤回</button>
+  </div>
+
+  <!-- 群成员右键菜单 -->
+  <div class="msg-menu member-menu hide" id="memberMenu">
+    <button type="button" data-member-act="admin" id="memberAdminBtn">设为管理员</button>
+    <button type="button" data-member-act="unadmin" id="memberUnadminBtn">取消管理员</button>
+    <button type="button" data-member-act="title">设置群头衔</button>
+    <div class="menu-sub-wrap" id="memberMuteWrap">
+      <button type="button" data-member-act="mute">设置群内禁言 <span class="menu-arrow">›</span></button>
+      <div class="msg-menu menu-sub hide" id="memberMuteSub">
+        <button type="button" data-mute-min="0" id="memberUnmuteBtn">解除禁言</button>
+        <button type="button" data-mute-min="10">10分钟</button>
+        <button type="button" data-mute-min="60">1小时</button>
+        <button type="button" data-mute-min="720">12小时</button>
+        <button type="button" data-mute-min="1440">1天</button>
+        <button type="button" data-mute-min="custom">自定义时长</button>
+      </div>
+    </div>
+    <button type="button" class="danger" data-member-act="kick" id="memberKickBtn">移出本群</button>
+  </div>
+
+  <!-- 图片查看器 -->
+  <div class="image-viewer hide" id="imageViewer" role="dialog" aria-modal="true" aria-label="图片查看器">
+    <div class="viewer-stage" id="viewerStage">
+      <img id="viewerImage" alt="图片预览" draggable="false">
+    </div>
+    <button class="viewer-close" id="viewerClose" aria-label="关闭"><svg class="ico"><use href="#i-close"></use></svg></button>
+    <div class="viewer-toolbar">
+      <button id="viewerZoomOut" aria-label="缩小">−</button>
+      <span id="viewerZoom">100%</span>
+      <button id="viewerZoomIn" aria-label="放大">+</button>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <script src="vendor/supabase.umd.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
