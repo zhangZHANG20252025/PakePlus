@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>KCE Chat</title>
+  <link rel="icon" type="image/png" href="assets/app-icon.png">
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.8"/><path d="M4.8 20.2v-1.6A5.6 5.6 0 0 1 10.4 13h3.2a5.6 5.6 0 0 1 5.6 5.6v1.6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.6" y="10.4" width="14.8" height="10.2" rx="2.2"/><path d="M8 10.4V7.6a4 4 0 0 1 8 0v2.8"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 12S6 5.8 12 5.8 21.4 12 21.4 12 18 18.2 12 18.2 2.6 12 2.6 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16"/><path d="M9.6 6.3A9.8 9.8 0 0 1 12 6c6 0 9.4 6 9.4 6a16 16 0 0 1-3 3.5M6.3 7.8A16 16 0 0 0 2.6 12s3.4 6 9.4 6a9.9 9.9 0 0 0 4-.8"/><path d="M10 10a2.8 2.8 0 0 0 4 4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.4A8.6 8.6 0 0 1 9.6 4a8.6 8.6 0 1 0 10.4 10.4z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.2M12 19v2.2M5 5l1.6 1.6M17.4 17.4l1.6 1.6M2.8 12H5M19 12h2.2M5 19l1.6-1.6M17.4 6.6 19 5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 16.5v2A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-2"/></symbol>
+  </svg>
+
+  <div class="bg-aurora" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <div class="auth-topbar">
+    <button type="button" class="icon-btn theme-float" id="themeToggle" title="切换明暗主题" aria-label="切换明暗主题">
+      <svg class="ico"><use href="#i-moon"></use></svg>
+    </button>
+    <span class="win-controls hide" id="loginWinControls">
+      <button class="win-btn" id="loginWinMin" title="最小化" aria-label="最小化"><svg viewBox="0 0 12 12"><path d="M2 6h8"/></svg></button>
+      <button class="win-btn" id="loginWinMax" title="最大化" aria-label="最大化"><svg viewBox="0 0 12 12"><rect x="2.5" y="2.5" width="7" height="7" rx="1"/></svg></button>
+      <button class="win-btn win-close" id="loginWinClose" title="关闭" aria-label="关闭"><svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6"/></svg></button>
+    </span>
+  </div>
+
+  <main class="auth-page">
+    <div class="auth-wrap">
+      <div class="brand-head">
+        <img src="assets/app-icon.png" alt="" class="brand-mark">
+        <span class="brand-name">KCE Chat</span>
+        <em class="brand-badge">2.0</em>
+      </div>
+
+      <div class="auth-card">
+        <div class="card-glow"></div>
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab active" data-tab="login" role="tab">登录</button>
+          <button type="button" class="tab" data-tab="register" role="tab">注册新账号</button>
+        </div>
+
+        <h2 id="formTitle">欢迎回来</h2>
+        <p class="subtitle" id="formSub">登录后继续你的实时对话</p>
+
+        <form id="authForm" autocomplete="off">
+          <div class="field">
+            <label for="loginUsername">用户名</label>
+            <div class="input-wrap">
+              <svg class="ico"><use href="#i-user"></use></svg>
+              <input type="text" id="loginUsername" maxlength="32" placeholder="输入用户名" autocomplete="username">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="loginPassword">密码</label>
+            <div class="input-wrap">
+              <svg class="ico"><use href="#i-lock"></use></svg>
+              <input type="password" id="loginPassword" minlength="4" maxlength="64" placeholder="输入密码" autocomplete="current-password">
+              <button type="button" class="eye-btn" id="togglePwd" aria-label="显示密码">
+                <svg class="ico"><use href="#i-eye"></use></svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="extraFields" class="hide">
+            <div class="field">
+              <label for="loginName">昵称（选填）</label>
+              <div class="input-wrap">
+                <svg class="ico"><use href="#i-user"></use></svg>
+                <input type="text" id="loginName" maxlength="32" placeholder="别人看到的名字，留空则同用户名">
+              </div>
+            </div>
+            <div class="field">
+              <label for="loginAvatar">头像（选填）</label>
+              <label class="avatar-upload" for="loginAvatar">
+                <img id="avatarPreview" alt="头像预览" hidden>
+                <span class="avatar-placeholder"><svg class="ico"><use href="#i-upload"></use></svg> 点击上传头像</span>
+                <input type="file" id="loginAvatar" accept="image/*" hidden>
+              </label>
+            </div>
+          </div>
+
+          <div class="hint-row"><span>登录后会自动保存登录状态</span></div>
+          <div class="form-msg" id="formMsg" role="status"></div>
+          <button type="submit" class="primary-btn" id="submitBtn">
+            <span id="submitText">登录</span>
+            <svg class="ico"><use href="#i-arrow"></use></svg>
+          </button>
+        </form>
+
+        <p class="form-foot" id="formFoot">还没有账号？切换到「注册新账号」</p>
+      </div>
+
+      <div class="brand-slogan">
+        <h1>让每一次对话 <em>都实时发生</em></h1>
+        <small>KCE CHAT · V2.0</small>
+      </div>
+    </div>
+  </main>
+
+  <div id="toastWrap" class="toast-wrap"></div>
+
+  <!-- 窗口控制：内联脚本，独立于 ES Module，确保首次加载即可用 -->
+  <script>
+  (function () {
+    // 主题初始化与切换（内联，模块加载失败时仍可用）
+    var saved = 'light';
+    try { saved = localStorage.getItem('kce-theme') || 'light'; } catch (e) {}
+    document.documentElement.dataset.theme = saved;
+    var themeBtn = document.getElementById('themeToggle');
+    function syncIcon(t) {
+      var use = themeBtn.querySelector('use');
+      if (use) use.setAttribute('href', t === 'dark' ? '#i-sun' : '#i-moon');
+    }
+    syncIcon(saved);
+    themeBtn.addEventListener('click', function () {
+      var t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = t;
+      try { localStorage.setItem('kce-theme', t); } catch (e) {}
+      syncIcon(t);
+    });
+    window.__loginInlineBound = true;
+
+    // 已有本地会话就立即进入聊天页，不等网络请求，也不在登录页停留
+    try {
+      if (localStorage.getItem('kce_chat_user_id') && localStorage.getItem('kce_chat_profile_cache')) {
+        location.replace('index.html');
+        return;
+      }
+    } catch (e) {}
+
+    var d = window.kceDesktop;
+    if (!d || !d.isElectron) return;
+
+    // IPC 窗口拖动：拖动顶部空白或页面背景，不经过原生 drag 区域
+    var dragging = false, lastX = 0, lastY = 0;
+    function isInteractive(el) {
+      return !!(el && el.closest && el.closest('button, input, a, textarea, label, .auth-card'));
+    }
+    document.addEventListener('mousedown', function (e) {
+      if (e.button !== 0 || isInteractive(e.target)) return;
+      dragging = true; lastX = e.screenX; lastY = e.screenY;
+    });
+    window.addEventListener('mousemove', function (e) {
+      if (!dragging) return;
+      var dx = e.screenX - lastX, dy = e.screenY - lastY;
+      lastX = e.screenX; lastY = e.screenY;
+      if (dx || dy) d.winDrag(dx, dy);
+    });
+    window.addEventListener('mouseup', function () { dragging = false; });
+
+    // 窗口控制
+    var c = document.getElementById('loginWinControls');
+    if (!c) return;
+    c.classList.remove('hide');
+    window.__winControlsBound = true;
+    document.getElementById('loginWinMin').addEventListener('click', function () { d.winMin(); });
+    document.getElementById('loginWinMax').addEventListener('click', function () { d.winMax(); });
+    document.getElementById('loginWinClose').addEventListener('click', function () { d.winClose(); });
+  })();
+  </script>
+  <script src="vendor/supabase.umd.js"></script>
+  <script type="module" src="js/login.js"></script>
+</body>
+</html>
