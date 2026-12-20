@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>桌面歌词</title>
+<style>
+  html, body {
+    margin: 0; height: 100%; background: transparent; overflow: hidden;
+    -webkit-user-select: none; user-select: none; cursor: default;
+  }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    --fs: 34;
+    --hot: #8fe3ff;
+    --idle: rgba(255, 255, 255, .88);
+  }
+  /* 拖动由脚本接管（不依赖窗口焦点），这里只保留排版。
+     底衬默认完全透明，鼠标移上来才浮出，避免在壁纸上糊一块深色玻璃。 */
+  .dl-stage {
+    position: relative; height: 100%; box-sizing: border-box;
+    display: flex; flex-direction: column; justify-content: center; gap: 5px;
+    padding: 16px 30px 18px; border-radius: 18px;
+    background: transparent;
+    transition: background .16s ease, box-shadow .16s ease;
+    cursor: move;
+  }
+  .dl-stage:hover {
+    background: linear-gradient(180deg, rgba(8, 10, 14, .52), rgba(8, 10, 14, .64));
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07);
+  }
+  .dl-song {
+    font-size: 12px; color: rgba(255, 255, 255, .52); text-align: center;
+    letter-spacing: .5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    min-height: 15px;
+  }
+  .dl-cur {
+    font-size: calc(var(--fs) * 1px); font-weight: 800; line-height: 1.26;
+    text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    background-image: linear-gradient(90deg,
+      var(--hot) 0%, var(--hot) var(--p, 0%),
+      var(--idle) var(--p, 0%), var(--idle) 100%);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 12px rgba(0, 0, 0, .8));
+  }
+  .dl-tr {
+    font-size: calc(var(--fs) * .42px); color: rgba(255, 255, 255, .58);
+    text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    display: none;
+    filter: drop-shadow(0 1px 8px rgba(0, 0, 0, .75));
+  }
+  .dl-tr.show { display: block; }
+  .dl-next {
+    font-size: calc(var(--fs) * .46px); color: rgba(255, 255, 255, .40);
+    text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    min-height: 14px;
+    filter: drop-shadow(0 1px 8px rgba(0, 0, 0, .7));
+  }
+
+  /* ---------- 悬浮工具栏 ---------- */
+  .dl-tools {
+    position: absolute; top: 6px; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 4px; padding: 4px 6px;
+    border-radius: 11px; background: rgba(16, 19, 26, .82);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .45);
+    opacity: 0; pointer-events: none; transition: opacity .16s ease;
+  }
+  .dl-stage:hover .dl-tools { opacity: 1; pointer-events: auto; }
+  .dl-tools button {
+    height: 26px; min-width: 26px; padding: 0 6px; border-radius: 7px; cursor: pointer;
+    border: 0; background: transparent; color: rgba(255, 255, 255, .74);
+    font-size: 11.5px; line-height: 1; display: inline-flex;
+    align-items: center; justify-content: center;
+  }
+  .dl-tools button:hover { background: rgba(255, 255, 255, .12); color: #fff; }
+  .dl-tools button.close:hover { background: #e5484d; color: #fff; }
+  .dl-tools button.like.on { color: #ff5c7a; }
+  .dl-tools button.like.on svg { fill: currentColor; }
+  .dl-tools svg { width: 15px; height: 15px; display: block; }
+  .dl-tools .sep { width: 1px; height: 14px; background: rgba(255, 255, 255, .16); margin: 0 2px; }
+
+  /* 播放/暂停图标随状态切换 */
+  body:not(.playing) .ico-pause { display: none; }
+  body.playing .ico-play { display: none; }
+
+  body.idle .dl-cur { --hot: rgba(255, 255, 255, .92); }
+</style>
+</head>
+<body>
+  <div class="dl-stage" id="stage">
+    <div class="dl-tools" id="tools">
+      <button type="button" data-act="prev" title="上一首" aria-label="上一首">
+        <svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5.6" width="2.6" height="12.8" rx="1.2"/><path d="M19 6.3a1 1 0 0 0-1.54-.84l-7.6 5.7a1 1 0 0 0 0 1.68l7.6 5.7A1 1 0 0 0 19 17.7z"/></svg>
+      </button>
+      <button type="button" data-act="toggle" title="播放 / 暂停" aria-label="播放或暂停">
+        <svg class="ico-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8.4 5.6a1 1 0 0 1 1.5-.87l9 6.4a1 1 0 0 1 0 1.74l-9 6.4a1 1 0 0 1-1.5-.87z"/></svg>
+        <svg class="ico-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="7.2" y="5" width="3.4" height="14" rx="1.5"/><rect x="13.4" y="5" width="3.4" height="14" rx="1.5"/></svg>
+      </button>
+      <button type="button" data-act="next" title="下一首" aria-label="下一首">
+        <svg viewBox="0 0 24 24" fill="currentColor"><rect x="16.4" y="5.6" width="2.6" height="12.8" rx="1.2"/><path d="M5 6.3a1 1 0 0 1 1.54-.84l7.6 5.7a1 1 0 0 1 0 1.68l-7.6 5.7A1 1 0 0 1 5 17.7z"/></svg>
+      </button>
+      <button type="button" data-act="like" class="like" title="收藏" aria-label="收藏">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/></svg>
+      </button>
+      <span class="sep"></span>
+      <button type="button" data-act="size-down" title="缩小歌词">A−</button>
+      <button type="button" data-act="size-up" title="放大歌词">A+</button>
+      <button type="button" data-act="close" class="close" title="关闭桌面歌词">✕</button>
+    </div>
+    <div class="dl-song" id="song"></div>
+    <div class="dl-cur" id="cur">♪</div>
+    <div class="dl-tr" id="tr"></div>
+    <div class="dl-next" id="next"></div>
+  </div>
+  <script src="js/desktop-lyrics.js"></script>
+</body>
+</html>
