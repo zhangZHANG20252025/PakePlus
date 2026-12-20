@@ -18,92 +18,125 @@
     <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.2M12 19v2.2M5 5l1.6 1.6M17.4 17.4l1.6 1.6M2.8 12H5M19 12h2.2M5 19l1.6-1.6M17.4 6.6 19 5"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
     <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 16.5v2A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-2"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5 4.8 13.2h6.1L11 21.5l8.2-10.7h-6.1z"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2c.7 4.3 2.5 6.1 6.8 6.8-4.3.7-6.1 2.5-6.8 6.8-.7-4.3-2.5-6.1-6.8-6.8 4.3-.7 6.1-2.5 6.8-6.8z"/><path d="M18.4 16.4c.3 1.7 1 2.4 2.7 2.7-1.7.3-2.4 1-2.7 2.7-.3-1.7-1-2.4-2.7-2.7 1.7-.3 2.4-1 2.7-2.7z"/></symbol>
+    <symbol id="i-bot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="11.5" rx="3.2"/><path d="M12 4.6v3.4"/><circle cx="9" cy="13.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="13.4" r="1.1" fill="currentColor" stroke="none"/><path d="M9.4 16.6h5.2"/></symbol>
   </svg>
 
   <div class="bg-aurora" aria-hidden="true"></div>
   <div class="bg-grid" aria-hidden="true"></div>
 
-  <div class="auth-topbar">
+  <div class="auth-topbar" id="authTopbar">
     <button type="button" class="icon-btn theme-float" id="themeToggle" title="切换明暗主题" aria-label="切换明暗主题">
       <svg class="ico"><use href="#i-moon"></use></svg>
     </button>
     <span class="win-controls hide" id="loginWinControls">
       <button class="win-btn" id="loginWinMin" title="最小化" aria-label="最小化"><svg viewBox="0 0 12 12"><path d="M2 6h8"/></svg></button>
       <button class="win-btn" id="loginWinMax" title="最大化" aria-label="最大化"><svg viewBox="0 0 12 12"><rect x="2.5" y="2.5" width="7" height="7" rx="1"/></svg></button>
-      <button class="win-btn win-close" id="loginWinClose" title="关闭" aria-label="关闭"><svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6"/></svg></button>
+      <button class="win-btn win-close" id="loginWinClose" title="隐藏到托盘" aria-label="隐藏到托盘"><svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6"/></svg></button>
     </span>
   </div>
 
   <main class="auth-page">
     <div class="auth-wrap">
-      <div class="brand-head">
-        <img src="assets/app-icon.png" alt="" class="brand-mark">
-        <span class="brand-name">KCE Chat</span>
-        <em class="brand-badge">2.0</em>
-      </div>
+      <div class="auth-shell">
 
-      <div class="auth-card">
-        <div class="card-glow"></div>
-        <div class="tabs" role="tablist">
-          <button type="button" class="tab active" data-tab="login" role="tab">登录</button>
-          <button type="button" class="tab" data-tab="register" role="tab">注册新账号</button>
-        </div>
+        <!-- 左：品牌面板 -->
+        <aside class="brand-panel">
+          <div class="brand-orb brand-orb-1" aria-hidden="true"></div>
+          <div class="brand-orb brand-orb-2" aria-hidden="true"></div>
+          <div class="brand-lines" aria-hidden="true"></div>
 
-        <h2 id="formTitle">欢迎回来</h2>
-        <p class="subtitle" id="formSub">登录后继续你的实时对话</p>
-
-        <form id="authForm" autocomplete="off">
-          <div class="field">
-            <label for="loginUsername">用户名</label>
-            <div class="input-wrap">
-              <svg class="ico"><use href="#i-user"></use></svg>
-              <input type="text" id="loginUsername" maxlength="32" placeholder="输入用户名" autocomplete="username">
+          <div class="brand-head">
+            <img src="assets/app-icon.png" alt="" class="brand-mark">
+            <div class="brand-text">
+              <b>KCE Chat</b>
+              <small>REALTIME MESSENGER</small>
             </div>
           </div>
 
-          <div class="field">
-            <label for="loginPassword">密码</label>
-            <div class="input-wrap">
-              <svg class="ico"><use href="#i-lock"></use></svg>
-              <input type="password" id="loginPassword" minlength="4" maxlength="64" placeholder="输入密码" autocomplete="current-password">
-              <button type="button" class="eye-btn" id="togglePwd" aria-label="显示密码">
-                <svg class="ico"><use href="#i-eye"></use></svg>
-              </button>
-            </div>
+          <div class="brand-slogan">
+            <h1>让每一次对话<br><em>都实时发生</em></h1>
+            <ul class="feature-list">
+              <li><span class="fi"><svg class="ico"><use href="#i-bolt"></use></svg></span>消息速达，ms级别延迟</li>
+              <li><span class="fi"><svg class="ico"><use href="#i-spark"></use></svg></span>动态气泡与头像框</li>
+              <li><span class="fi"><svg class="ico"><use href="#i-bot"></use></svg></span>机器人助手随叫随到</li>
+            </ul>
           </div>
 
-          <div id="extraFields" class="hide">
-            <div class="field">
-              <label for="loginName">昵称（选填）</label>
-              <div class="input-wrap">
-                <svg class="ico"><use href="#i-user"></use></svg>
-                <input type="text" id="loginName" maxlength="32" placeholder="别人看到的名字，留空则同用户名">
+          <div class="brand-foot">
+            <span>KCE CHAT</span>
+            <em>V2.0</em>
+          </div>
+        </aside>
+
+        <!-- 右：表单面板 -->
+        <section class="form-panel">
+          <div class="card-glow"></div>
+
+          <div class="auth-card" id="authCard">
+            <header class="form-head">
+              <h2 id="formTitle">欢迎回来</h2>
+              <p class="subtitle" id="formSub">登录后继续你的实时对话</p>
+            </header>
+
+            <form id="authForm" autocomplete="off">
+              <div class="field">
+                <label for="loginUsername">用户名</label>
+                <div class="input-wrap">
+                  <svg class="ico"><use href="#i-user"></use></svg>
+                  <input type="text" id="loginUsername" maxlength="32" placeholder="输入用户名" autocomplete="username">
+                </div>
               </div>
-            </div>
-            <div class="field">
-              <label for="loginAvatar">头像（选填）</label>
-              <label class="avatar-upload" for="loginAvatar">
-                <img id="avatarPreview" alt="头像预览" hidden>
-                <span class="avatar-placeholder"><svg class="ico"><use href="#i-upload"></use></svg> 点击上传头像</span>
-                <input type="file" id="loginAvatar" accept="image/*" hidden>
-              </label>
-            </div>
+
+              <div class="field">
+                <label for="loginPassword">密码</label>
+                <div class="input-wrap">
+                  <svg class="ico"><use href="#i-lock"></use></svg>
+                  <input type="password" id="loginPassword" minlength="4" maxlength="64" placeholder="输入密码" autocomplete="current-password">
+                  <button type="button" class="eye-btn" id="togglePwd" aria-label="显示密码">
+                    <svg class="ico"><use href="#i-eye"></use></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div id="extraFields" class="hide">
+                <div class="field">
+                  <label for="loginName">昵称（选填）</label>
+                  <div class="input-wrap">
+                    <svg class="ico"><use href="#i-user"></use></svg>
+                    <input type="text" id="loginName" maxlength="32" placeholder="别人看到的名字，留空则同用户名">
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-msg" id="formMsg" role="status"></div>
+              <button type="submit" class="primary-btn" id="submitBtn">
+                <span id="submitText">登录</span>
+                <svg class="ico"><use href="#i-arrow"></use></svg>
+              </button>
+            </form>
+
+            <p class="form-foot" id="formFoot">
+              <span id="footLabel">还没有账号？</span>
+              <button type="button" class="link-btn" id="footSwitch" data-tab="register">立即注册</button>
+            </p>
           </div>
 
-          <div class="hint-row"><span>登录后会自动保存登录状态</span></div>
-          <div class="form-msg" id="formMsg" role="status"></div>
-          <button type="submit" class="primary-btn" id="submitBtn">
-            <span id="submitText">登录</span>
-            <svg class="ico"><use href="#i-arrow"></use></svg>
-          </button>
-        </form>
+          <!-- 封禁 / 风控拦截 -->
+          <div class="ban-card hide" id="banView" role="alertdialog" aria-live="assertive">
+            <div class="ban-icon" id="banIcon">⛔</div>
+            <h2 id="banTitle">账号已被封禁</h2>
+            <p class="ban-desc" id="banDesc">该账号因违反社区规范被限制使用 KCE。</p>
+            <div class="ban-info">
+              <div><span>原因</span><b id="banReason">—</b></div>
+              <div><span id="banUntilLabel">到期</span><b id="banUntil">—</b></div>
+            </div>
+            <button type="button" class="ghost-btn" id="banBackBtn">返回登录</button>
+            <p class="ban-note">如有异议，请联系管理员申诉</p>
+          </div>
+        </section>
 
-        <p class="form-foot" id="formFoot">还没有账号？切换到「注册新账号」</p>
-      </div>
-
-      <div class="brand-slogan">
-        <h1>让每一次对话 <em>都实时发生</em></h1>
-        <small>KCE CHAT · V2.0</small>
       </div>
     </div>
   </main>
@@ -131,24 +164,36 @@
     });
     window.__loginInlineBound = true;
 
-    // 已有本地会话就立即进入聊天页，不等网络请求，也不在登录页停留
+    // 已有本地会话就立即进入聊天页。但 KC 一站通来源的会话要先确认 SSO 令牌仍在，
+    // 否则 KC Auth 退出后这段内联跳转会绕过 login.js 的校验直接进主界面（bug）。
     try {
       if (localStorage.getItem('kce_chat_user_id') && localStorage.getItem('kce_chat_profile_cache')) {
-        location.replace('index.html');
-        return;
+        var kcMeta = {};
+        try { kcMeta = JSON.parse(localStorage.getItem('kce_chat_user_meta') || '{}'); } catch (e) {}
+        if (kcMeta.auth_provider === 'kc' && !localStorage.getItem('kc_auth_tokens:kce-chat')) {
+          // KC 令牌已被清除：清掉本地会话，留在登录页让 login.js 走完整校验
+          localStorage.removeItem('kce_chat_user_id');
+          localStorage.removeItem('kce_chat_user_meta');
+          try { localStorage.removeItem('kce_chat_profile_cache'); } catch (e) {}
+        } else {
+          location.replace('index.html');
+          return;
+        }
       }
     } catch (e) {}
 
     var d = window.kceDesktop;
     if (!d || !d.isElectron) return;
 
-    // IPC 窗口拖动：拖动顶部空白或页面背景，不经过原生 drag 区域
+    // IPC 窗口拖动：只允许在顶栏空白处拖，页面其它区域一律不拖窗口
     var dragging = false, lastX = 0, lastY = 0;
-    function isInteractive(el) {
-      return !!(el && el.closest && el.closest('button, input, a, textarea, label, .auth-card'));
+    function isDragHandle(el) {
+      var bar = el && el.closest && el.closest('#authTopbar');
+      // 顶栏上的主题按钮、窗口按钮不参与拖动
+      return !!bar && !el.closest('button, .win-controls');
     }
     document.addEventListener('mousedown', function (e) {
-      if (e.button !== 0 || isInteractive(e.target)) return;
+      if (e.button !== 0 || !isDragHandle(e.target)) return;
       dragging = true; lastX = e.screenX; lastY = e.screenY;
     });
     window.addEventListener('mousemove', function (e) {
