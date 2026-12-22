@@ -1,6 +1,6 @@
 {
-  "version": "2.3.0",
-  "downloadUrl": "https://kce-storage-pages.pages.dev/dl/kce/KCE-Chat-Setup-2.3.0.exe",
-  "changelog": "新增：AI 接入真实大模型（100MillionSeek / deepseek-v4.1-flash-free），支持发图给 AI 看图、AI 主动出图；管理后台新增「AI 性格」配置（角色人设/语气/问候语/快捷话题，客户端自动拉取）；AI 聊天记录支持批量删除并同步清除记忆；AI 支持语音转文字输入；流水账单新增退出按钮；P 币图标改为 2D 扁平金币 P。修复：礼物卡片透出气泡皮肤的问题；删除记录弹窗关闭后输入框无法打字。",
-  "publishedAt": "2026-12-17"
+  "version": "2.3.1",
+  "downloadUrl": "https://kce-storage-pages.pages.dev/dl/kce/KCE-Chat-Setup-2.3.1.exe",
+  "changelog": "存储升级：聊天图片与文件改由新的对象存储后端托管，上传与读取切换到新通道（预签名直传 + Worker 反代并启用边缘缓存）；同步更新客户端存储配置。",
+  "publishedAt": "2026-12-22"
 }
