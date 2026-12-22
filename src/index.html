@@ -31,6 +31,7 @@
     <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4 17.5v1.8A1.7 1.7 0 0 0 5.7 21h12.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></symbol>
     <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8z"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.6 8.4-2 5.2-5.2 2 2-5.2z"/></symbol>
     <symbol id="i-more" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></symbol>
     <symbol id="i-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5.5H6.4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2H15"/><path d="M13 12h8M18 8.6l3.4 3.4L18 15.4"/></symbol>
     <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10-10-4-4L4 16z"/><path d="m13 7 4 4"/></symbol>
@@ -162,6 +163,7 @@
         </div>
       </span>
       <div class="titlebar-actions">
+        <button class="icon-btn" id="globalSearchBtn" title="全局搜索（Ctrl+K）" aria-label="全局搜索"><svg class="ico"><use href="#i-search"></use></svg></button>
         <button class="icon-btn" id="themeBtn" title="切换明暗主题" aria-label="切换明暗主题"><svg class="ico"><use href="#i-moon"></use></svg></button>
         <button class="icon-btn" id="logoutBtn" title="退出登录" aria-label="退出登录" hidden><svg class="ico"><use href="#i-logout"></use></svg></button>
         <span class="win-controls hide" id="winControls">
@@ -177,6 +179,7 @@
       <nav class="rail" aria-label="主导航">
         <button class="rail-btn active" data-view="chat" title="聊天" aria-label="聊天"><svg class="ico"><use href="#i-chat"></use></svg><span class="rail-badge hide" id="railChatBadge">0</span></button>
         <button class="rail-btn" data-view="friends" title="好友通讯录" aria-label="好友通讯录"><svg class="ico"><use href="#i-users"></use></svg><span class="rail-badge hide" id="railFriendBadge">0</span></button>
+        <button class="rail-btn rail-discover-btn" id="railDiscoverBtn" title="发现：音乐 · 火花 · 机器人 · 公告" aria-label="发现" aria-expanded="false"><svg class="ico"><use href="#i-compass"></use></svg><span class="rail-badge hide" id="railDiscoverBadge">0</span></button>
         <button class="rail-btn" data-view="notices" title="公告" aria-label="公告"><svg class="ico"><use href="#i-bell"></use></svg><span class="rail-badge hide" id="railNoticeBadge">0</span></button>
         <button class="rail-btn" data-view="feed" title="动态大厅" aria-label="动态大厅"><svg class="ico"><use href="#i-moments"></use></svg></button>
         <button class="rail-btn" data-view="music" title="音乐" aria-label="音乐"><svg class="ico"><use href="#i-music"></use></svg></button>
@@ -212,6 +215,14 @@
                 <button data-act="dm"><svg class="ico"><use href="#i-chat"></use></svg>发起私聊</button>
               </div>
             </div>
+          </div>
+          <div class="newbie-card hide" id="newbieCard">
+            <div class="newbie-head">
+              <b>新手任务</b>
+              <span class="newbie-progress" id="newbieProgress">0/4</span>
+              <button type="button" class="newbie-close" id="newbieClose" title="收起" aria-label="收起">×</button>
+            </div>
+            <div class="newbie-list" id="newbieList"></div>
           </div>
           <div class="conv-list" id="convList">
             <div class="empty-hint">会话加载中…</div>
@@ -255,6 +266,13 @@
 
           <div class="messages" id="messages">
             <div class="chat-empty">正在恢复会话…</div>
+          </div>
+
+          <div class="forward-bar hide" id="forwardBar">
+            <span class="forward-count" id="forwardCount">已选 0 条</span>
+            <span class="forward-bar-tip">点击消息勾选，可多选后转发</span>
+            <button type="button" class="soft-btn" id="forwardSendBtn">转发</button>
+            <button type="button" class="text-btn" id="forwardCancelBtn">取消</button>
           </div>
 
           <div class="composer" id="composer">
@@ -382,9 +400,21 @@
       <!-- ============ 公告视图 ============ -->
       <section class="view view-plain hide" id="viewNotices">
         <div class="plain-head">
-          <div><h2>公告中心</h2><p>全局公告与会话公告会实时推送</p></div>
+          <div><h2>通知中心</h2><p>未读消息、好友申请、收到的礼物与公告都在这里</p></div>
+          <div class="head-actions">
+            <button class="soft-btn" id="noticeMarkAllRead">全部标为已读</button>
+            <button class="soft-btn" id="noticeRefreshBtn">刷新</button>
+          </div>
         </div>
-        <div class="notice-list" id="noticeList"><div class="empty-hint">暂无公告</div></div>
+        <div class="nc-tabs" id="ncTabs">
+          <button type="button" class="nc-tab active" data-nc-tab="all">全部</button>
+          <button type="button" class="nc-tab" data-nc-tab="unread">未读消息 <span class="nc-count hide" id="ncUnreadCount">0</span></button>
+          <button type="button" class="nc-tab" data-nc-tab="requests">好友申请 <span class="nc-count hide" id="ncReqCount">0</span></button>
+          <button type="button" class="nc-tab" data-nc-tab="gifts">礼物</button>
+          <button type="button" class="nc-tab" data-nc-tab="notices">公告</button>
+        </div>
+        <div class="nc-list" id="ncList"><div class="empty-hint">加载中…</div></div>
+        <div class="notice-list" id="noticeList" hidden><div class="empty-hint">暂无公告</div></div>
       </section>
 
       <section class="view view-plain hide" id="viewFeed">
@@ -607,6 +637,7 @@
                 <b id="aiName">AI 陪伴</b>
                 <small id="aiSub">在线</small>
               </div>
+              <button class="soft-btn ai-mem-btn" id="aiMemoryBtn" title="查看 / 清除 AI 记忆">记忆</button>
               <button class="soft-btn ai-clear-btn" id="aiClearBtn" title="批量删除聊天记录">删除记录</button>
               <button class="soft-btn ai-switch-btn" id="aiRelationBtn">切换关系</button>
             </header>
@@ -768,13 +799,58 @@
               <div class="settings-section-card">
                 <div class="sc-head">
                   <span class="sc-ico"><svg class="ico"><use href="#i-bell"></use></svg></span>
-                  <div class="sc-title"><h3>消息通知</h3><p>其它会话收到新消息时播放一次轻提示音，当前会话消息不响。</p></div>
+                  <div class="sc-title"><h3>消息通知</h3><p>其它会话收到新消息时播放一次轻提示音；开启下方开关后，当前打开的会话收到新消息也会提醒。</p></div>
                 </div>
                 <div class="sound-row">
                   <label class="field bg-split-toggle"><span>新消息提示音</span>
                     <input type="checkbox" id="messageSoundToggle" checked>
                   </label>
                   <button type="button" class="soft-btn" id="previewSoundBtn">试听</button>
+                </div>
+                <div class="sound-row">
+                  <label class="field bg-split-toggle"><span>当前会话也提醒（提示音 + 浮层）</span>
+                    <input type="checkbox" id="activeChatNotifyToggle" checked>
+                  </label>
+                </div>
+              </div>
+              <div class="settings-section-card">
+                <div class="sc-head">
+                  <span class="sc-ico"><svg class="ico"><use href="#i-shield"></use></svg></span>
+                  <div class="sc-title"><h3>聊天隐私</h3><p>控制已读回执、「正在输入」、在线状态与好友申请，关闭后对方看不到对应状态。</p></div>
+                </div>
+                <div class="sound-row">
+                  <label class="field bg-split-toggle"><span>发送已读回执（对方能看到「已读」）</span>
+                    <input type="checkbox" id="privacyReadToggle" checked>
+                  </label>
+                </div>
+                <div class="sound-row">
+                  <label class="field bg-split-toggle"><span>显示「正在输入」提示</span>
+                    <input type="checkbox" id="privacyTypingToggle" checked>
+                  </label>
+                </div>
+                <div class="sound-row">
+                  <label class="field bg-split-toggle"><span>在线状态可见（关闭后别人看到你离线）</span>
+                    <input type="checkbox" id="privacyOnlineToggle" checked>
+                  </label>
+                </div>
+                <div class="sound-row">
+                  <label class="field bg-split-toggle"><span>允许陌生人添加我为好友</span>
+                    <input type="checkbox" id="privacyFriendToggle" checked>
+                  </label>
+                </div>
+                <div class="settings-actions">
+                  <button type="button" class="soft-btn" id="blocklistBtn">管理黑名单</button>
+                </div>
+              </div>
+              <div class="settings-section-card">
+                <div class="sc-head">
+                  <span class="sc-ico"><svg class="ico"><use href="#i-ai"></use></svg></span>
+                  <div class="sc-title"><h3>AI 陪伴</h3><p>开启后，AI 会在早上、深夜、久未联系或你生日时主动问候；可随时关闭。</p></div>
+                </div>
+                <div class="sound-row">
+                  <label class="field bg-split-toggle"><span>主动关怀（早晚问候 / 久未联系 / 生日）</span>
+                    <input type="checkbox" id="aiCareToggle" checked>
+                  </label>
                 </div>
               </div>
               <div class="settings-section-card">
@@ -805,8 +881,20 @@
                 </div>
                 <div class="settings-actions">
                   <button class="primary-btn" id="checkUpdateBtn">检查更新</button>
+                  <button class="soft-btn" id="changelogBtn">查看更新日志</button>
                 </div>
                 <div class="update-result hide" id="updateResult"></div>
+              </div>
+              <div class="settings-section-card">
+                <div class="sc-head">
+                  <span class="sc-ico"><svg class="ico"><use href="#i-download"></use></svg></span>
+                  <div class="sc-title"><h3>数据与备份</h3><p>导出本机的聊天偏好、AI 记忆、黑名单与设置；换设备或重装后可导入恢复。</p></div>
+                </div>
+                <div class="settings-actions">
+                  <button type="button" class="soft-btn" id="exportBackupBtn">导出备份</button>
+                  <button type="button" class="soft-btn" id="importBackupBtn">导入备份</button>
+                  <input type="file" id="importBackupInput" accept="application/json,.json" hidden>
+                </div>
               </div>
             </div>
 
@@ -1064,11 +1152,41 @@
     <div class="profile-page-scroll" id="profilePageBody"></div>
   </div>
 
+  <!-- 全局搜索 -->
+  <div class="modal-mask hide" id="globalSearchMask">
+    <div class="gs-box" role="dialog" aria-modal="true" aria-label="全局搜索">
+      <div class="gs-head">
+        <svg class="ico"><use href="#i-search"></use></svg>
+        <input id="gsInput" type="text" placeholder="搜索联系人、会话、消息、文件…" maxlength="60" autocomplete="off">
+        <kbd class="gs-kbd">Esc</kbd>
+      </div>
+      <div class="gs-tabs" id="gsTabs">
+        <button type="button" class="gs-tab active" data-gs-tab="all">全部</button>
+        <button type="button" class="gs-tab" data-gs-tab="people">联系人</button>
+        <button type="button" class="gs-tab" data-gs-tab="rooms">会话</button>
+        <button type="button" class="gs-tab" data-gs-tab="messages">消息</button>
+        <button type="button" class="gs-tab" data-gs-tab="files">文件</button>
+      </div>
+      <div class="gs-body" id="gsBody"><div class="gs-empty">输入关键词开始搜索 · 支持搜索联系人、会话、消息和文件</div></div>
+    </div>
+  </div>
+
+  <!-- 会话右键菜单 -->
+  <div class="msg-menu conv-menu hide" id="convMenu">
+    <button type="button" data-conv-act="pin" id="convPinBtn">置顶会话</button>
+    <button type="button" data-conv-act="mute" id="convMuteBtn">消息免打扰</button>
+    <button type="button" data-conv-act="read" id="convReadBtn">标为已读</button>
+  </div>
+
   <!-- 消息右键菜单 -->
   <div class="msg-menu hide" id="msgMenu">
     <button type="button" class="hide" data-msg-act="manage" id="msgManageBtn">成员管理</button>
     <button type="button" data-msg-act="copy">复制</button>
     <button type="button" data-msg-act="quote">引用</button>
+    <button type="button" data-msg-act="forward" id="msgForwardBtn">转发</button>
+    <button type="button" data-msg-act="select" id="msgSelectBtn">多选</button>
+    <button type="button" class="hide" data-msg-act="report" id="msgReportBtn">举报</button>
+    <button type="button" class="hide" data-msg-act="block" id="msgBlockBtn">拉黑</button>
     <button type="button" class="danger hide" data-msg-act="recall" id="msgRecallBtn">撤回</button>
   </div>
 
@@ -1102,6 +1220,7 @@
       <span id="viewerZoom">100%</span>
       <button id="viewerZoomIn" aria-label="放大">+</button>
     </div>
+    <div class="viewer-thumbs hide" id="viewerThumbs"></div>
   </div>
 
   <div class="gift-effect hide" id="giftEffect" aria-hidden="true"></div>
